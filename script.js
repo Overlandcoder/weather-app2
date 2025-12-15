@@ -6,4 +6,11 @@ async function getWeatherData() {
   return weatherData;
 }
 
-getWeatherData();
+async function displayWeatherData() {
+  const weatherData = await getWeatherData();
+  const weatherDiv = document.querySelector(".weather");
+  const tempInF = weatherData.currentConditions.temp;
+  weatherDiv.textContent = `${tempInF} F`;
+}
+
+displayWeatherData();
